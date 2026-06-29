@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    # Testcontainers will override url, username, password via @DynamicPropertySource
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: false

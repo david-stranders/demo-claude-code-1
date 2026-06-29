@@ -1,0 +1,501 @@
+openapi: 3.0.3
+info:
+  title: Conference Service API
+  description: REST API for managing conferences
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+tags:
+  - name: Conferences
+    description: Conference management endpoints
+  - name: Speakers
+    description: Speaker management endpoints
+  - name: Authentication
+    description: Authentication endpoints
+
+paths:
+  /auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Authenticate and get JWT token
+      description: Login with username and password to receive a JWT token
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+  /conferences:
+    get:
+      tags:
+        - Conferences
+      summary: List all conferences
+      description: Retrieve a list of all conferences (public endpoint)
+      operationId: getAllConferences
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConferenceResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+    post:
+      tags:
+        - Conferences
+      summary: Create a new conference
+      description: Create a new conference (requires JWT authentication)
+      operationId: createConference
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConferenceRequest'
+      responses:
+        '201':
+          description: Conference created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConferenceResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized - JWT token required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+  /speakers:
+    get:
+      tags:
+        - Speakers
+      summary: List all speakers
+      description: Retrieve a list of all speakers (public endpoint)
+      operationId: getAllSpeakers
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SpeakerResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+    post:
+      tags:
+        - Speakers
+      summary: Create a new speaker
+      description: Create a new speaker (requires JWT authentication)
+      operationId: createSpeaker
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpeakerRequest'
+      responses:
+        '201':
+          description: Speaker created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeakerResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized - JWT token required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+  /speakers/{id}:
+    get:
+      tags:
+        - Speakers
+      summary: Get speaker by ID
+      description: Retrieve a specific speaker by ID (public endpoint)
+      operationId: getSpeakerById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Speaker unique identifier
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeakerResponse'
+        '404':
+          description: Speaker not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+    put:
+      tags:
+        - Speakers
+      summary: Update a speaker
+      description: Update an existing speaker (requires JWT authentication)
+      operationId: updateSpeaker
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Speaker unique identifier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpeakerRequest'
+      responses:
+        '200':
+          description: Speaker updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeakerResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized - JWT token required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Speaker not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+    delete:
+      tags:
+        - Speakers
+      summary: Delete a speaker
+      description: Delete an existing speaker (requires JWT authentication)
+      operationId: deleteSpeaker
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Speaker unique identifier
+      responses:
+        '204':
+          description: Speaker deleted successfully
+        '401':
+          description: Unauthorized - JWT token required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Speaker not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          description: Username for authentication
+          example: admin
+        password:
+          type: string
+          format: password
+          description: Password for authentication
+          example: admin
+
+    TokenResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: JWT authentication token
+          example: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTY5...
+        type:
+          type: string
+          description: Token type
+          example: Bearer
+        expiresIn:
+          type: integer
+          format: int64
+          description: Token expiration time in milliseconds
+          example: 86400000
+
+    ConferenceRequest:
+      type: object
+      required:
+        - name
+        - location
+        - startDate
+        - endDate
+      properties:
+        name:
+          type: string
+          description: Conference name
+          example: Spring Boot Conference 2024
+        location:
+          type: string
+          description: Conference location
+          example: Amsterdam, Netherlands
+        startDate:
+          type: string
+          format: date
+          description: Conference start date
+          example: 2024-09-15
+        endDate:
+          type: string
+          format: date
+          description: Conference end date
+          example: 2024-09-17
+        description:
+          type: string
+          description: Conference description
+          example: Annual Spring Boot conference
+        maxAttendees:
+          type: integer
+          description: Maximum number of attendees
+          example: 500
+
+    ConferenceResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Conference unique identifier
+          example: 123e4567-e89b-12d3-a456-426614174000
+        name:
+          type: string
+          description: Conference name
+          example: Spring Boot Conference 2024
+        location:
+          type: string
+          description: Conference location
+          example: Amsterdam, Netherlands
+        startDate:
+          type: string
+          format: date
+          description: Conference start date
+          example: 2024-09-15
+        endDate:
+          type: string
+          format: date
+          description: Conference end date
+          example: 2024-09-17
+        description:
+          type: string
+          description: Conference description
+          example: Annual Spring Boot conference
+        maxAttendees:
+          type: integer
+          description: Maximum number of attendees
+          example: 500
+
+    SpeakerRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: Speaker name
+          example: John Doe
+        bio:
+          type: string
+          description: Speaker biography
+          example: Java expert with 15 years of experience
+        company:
+          type: string
+          description: Speaker's company
+          example: Tech Corp
+        photoUrl:
+          type: string
+          description: URL to speaker's photo
+          example: https://example.com/john.jpg
+
+    SpeakerResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Speaker unique identifier
+          example: 123e4567-e89b-12d3-a456-426614174000
+        name:
+          type: string
+          description: Speaker name
+          example: John Doe
+        bio:
+          type: string
+          description: Speaker biography
+          example: Java expert with 15 years of experience
+        company:
+          type: string
+          description: Speaker's company
+          example: Tech Corp
+        photoUrl:
+          type: string
+          description: URL to speaker's photo
+          example: https://example.com/john.jpg
+
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+          description: A URI reference that identifies the problem type
+          example: https://api.example.com/errors/validation-error
+        title:
+          type: string
+          description: A short, human-readable summary of the problem type
+          example: Validation Error
+        status:
+          type: integer
+          description: The HTTP status code
+          example: 400
+        detail:
+          type: string
+          description: A human-readable explanation specific to this occurrence of the problem
+          example: Validation failed for one or more fields
+        errors:
+          type: object
+          additionalProperties:
+            type: string
+          description: Field-level validation errors
+          example:
+            name: Name is required
+            location: Location is required
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT authentication token

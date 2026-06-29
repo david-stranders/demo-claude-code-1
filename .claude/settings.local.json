@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn clean verify:*)",
+      "Bash(./mvnw:*)",
+      "Bash(java -version:*)",
+      "Bash(jar -tf:*)",
+      "Bash(xargs jar:*)",
+      "Bash(xargs cat:*)",
+      "Bash(pkill:*)",
+      "Bash(netstat:*)",
+      "Bash(xargs:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(tasklist:*)",
+      "Bash(curl:*)",
+      "Bash(gh pr list:*)",
+      "WebSearch",
+      "Bash(cat:*)",
+      "PowerShell(docker version *)",
+      "PowerShell(mvn test *)",
+      "Bash(mvn test *)",
+      "PowerShell(.\\\\mvnw.cmd test '-Dtest=ConferenceRepositoryTest,SpeakerRepositoryTest')",
+      "PowerShell(git init *)",
+      "PowerShell(gh auth *)",
+      "PowerShell(winget install *)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
